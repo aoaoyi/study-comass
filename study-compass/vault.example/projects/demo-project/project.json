@@ -1,0 +1,36 @@
+{
+  "name": "示例：图像分类课程项目",
+  "status": "进行中",
+  "description": "用一个小型 CNN 在 CIFAR-10 上做图像分类，练习数据处理、训练和评估的完整流程。这是示例项目，可以随意修改或删除。",
+  "tags": [
+    "深度学习",
+    "课程作业"
+  ],
+  "paths": [
+    {
+      "label": "项目代码",
+      "kind": "文件夹",
+      "path": "D:/projects/cifar-demo"
+    },
+    {
+      "label": "训练配置",
+      "kind": "配置文件",
+      "path": "D:/projects/cifar-demo/configs/train.yaml"
+    },
+    {
+      "label": "数据集",
+      "kind": "数据",
+      "path": "D:/datasets/cifar-10"
+    },
+    {
+      "label": "Python 环境",
+      "kind": "环境",
+      "path": "D:/projects/cifar-demo/.venv"
+    }
+  ],
+  "created": "2026-11-24T10:00:00+08:00",
+  "color": 1,
+  "refs": [
+    "knowledge/机器学习/过拟合与正则化.md"
+  ]
+}

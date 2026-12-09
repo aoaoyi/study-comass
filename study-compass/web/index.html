@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f6f1e9">
+  <title>Study Compass</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("sc.theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/turndown.js"></script>
+  <script src="vendor/turndown-plugin-gfm.js"></script>
+  <script src="vendor/mermaid.min.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <nav class="sidebar" aria-label="主导航">
+      <a class="brand" href="#/home">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--accent)"/><path d="M16 6l4 10-4 10-4-10z" fill="var(--surface)"/></svg>
+        <span>Study Compass</span>
+      </a>
+      <div class="nav" id="nav"></div>
+      <span class="nav-space"></span>
+      <a class="nav-item" data-section="settings" href="#/settings"><i data-icon="settings"></i><span>设置</span></a>
+    </nav>
+    <main class="main" id="mainScroll"><div id="main"></div></main>
+    <nav class="tabbar" id="tabbar" aria-label="底部导航"></nav>
+  </div>
+
+  <div class="sheet-scrim" id="moreScrim" hidden></div>
+  <div class="sheet" id="moreSheet" hidden role="menu"></div>
+
+  <!-- shared dialogs -->
+  <dialog id="dlg" class="dlg"><div id="dlgBody"></div></dialog>
+
+  <dialog id="drawDialog" class="draw-dialog">
+    <div class="draw-bar">
+      <div class="tools">
+        <button data-tool="pen" class="tool active" title="画笔" aria-label="画笔"><i data-icon="pen"></i></button>
+        <button data-tool="eraser" class="tool" title="橡皮" aria-label="橡皮"><i data-icon="eraser"></i></button>
+        <span class="sep"></span>
+        <button class="swatch active" data-color="#2d2a26" style="--c:#2d2a26" aria-label="墨色"></button>
+        <button class="swatch" data-color="#b5473a" style="--c:#b5473a" aria-label="红色"></button>
+        <button class="swatch" data-color="#3d6aa8" style="--c:#3d6aa8" aria-label="蓝色"></button>
+        <button class="swatch" data-color="#4e6e58" style="--c:#4e6e58" aria-label="绿色"></button>
+        <button class="swatch" data-color="#c08a3e" style="--c:#c08a3e" aria-label="橙色"></button>
+        <span class="sep"></span>
+        <label class="size">粗细 <input type="range" id="penSize" min="1" max="24" value="3"></label>
+        <button id="drawUndo" title="撤销" aria-label="撤销"><i data-icon="undo"></i></button>
+        <button id="drawClear">清空</button>
+      </div>
+      <div class="actions">
+        <button id="drawCancel">取消</button>
+        <button id="drawSave" class="primary">插入</button>
+      </div>
+    </div>
+    <canvas id="drawCanvas" width="1600" height="1000"></canvas>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/kb.js"></script>
+  <script src="js/explore.js"></script>
+  <script src="js/code.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/more.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
